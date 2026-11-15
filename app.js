@@ -420,21 +420,16 @@ document.addEventListener('DOMContentLoaded', () => {
                         <button class="btn-small delete" onclick="openDelete('designs', ${item.id})">删</button>
                     </div>` : '';
                 
-                // 根据尺寸加不同的 class
-                let ratioClass = 'ratio-34';
-                if(item.ratio === '1:1') ratioClass = 'ratio-11';
-                if(item.ratio === '5:7') ratioClass = 'ratio-57';
-                if(item.ratio === '16:9') ratioClass = 'ratio-169';
 
                 html += `
                     <div class="design-item">
-                        <div class="design-img-box ${ratioClass}">
+                        <!-- 直接用默认的 3:4 比例，或者根据类型判断 -->
+                        <div class="design-img-box ${item.type === '头像' ? 'avatar' : ''}">
                             <img src="${item.image_url}" alt="${item.title}" loading="lazy">
                         </div>
                         ${actionBtns}
                         <div class="design-info">
-                            <span>${item.title || '未命名'}</span>
-                            <span style="color:var(--color-text-muted); font-size:0.65rem;">${item.ratio}</span>
+                            <span style="width: 100%; text-align: center; margin-top: 0.3rem;">${item.title || '未命名'}</span>
                         </div>
                     </div>`;
             });
@@ -579,7 +574,6 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // ===== 这里增加了获取 尺寸(ratio) 的代码 =====
         const type = document.getElementById('design-type').value;
-        const ratio = document.getElementById('design-ratio').value; 
         
         const note = document.getElementById('design-note').value.trim();
         const btn = document.getElementById('design-save');
@@ -625,7 +619,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const payload = { 
                 title: title, 
                 type: type, 
-                ratio: ratio, 
                 note: note, 
                 image_url: imageUrl 
             };
