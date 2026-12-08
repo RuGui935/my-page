@@ -1,74 +1,59 @@
-const SUPABASE_URL = 'https://ojicappgbibfkmzhiqzl.supabase.co'; 
-const SUPABASE_KEY = 'sb_publishable_NnAyNTCh17cOogf_k80rKg_XoAkrTdS'; 
+// ===== 静态数据备份区 =====
+const mockBooks = [
+    { id: 2, title: "阴缘结", author: "桑鲤", category: "古风", tags: ["GL"], status: "已看完", rating: 5, note: "强烈推荐！" },
+    { id: 3, title: "若相离", author: "晓梦霜天", category: "古风", tags: ["GL"], status: "已看完", rating: 5, note: "好看" },
+    { id: 4, title: "以下克上", author: "桑鲤", category: "古风", tags: ["GL"], status: "追连载", rating: 5, note: "好看！" },
+    { id: 5, title: "查无此人", author: "桑鲤", category: "现代", tags: ["GL"], status: "已看完", rating: 4, note: "有点不对胃口，但是悬念什么的都挺好看的" },
+    { id: 6, title: "女寝大逃亡", author: "火茶", category: "无限流", tags: [], status: "已看完", rating: 5, note: "" },
+    { id: 8, title: "让我寄生一下怎么了", author: "别山去", category: "其它", tags: ["无CP", "全女"], status: "已看完", rating: 5, note: "" },
+    { id: 9, title: "她怒", author: "今又雨", category: "现代", tags: ["悬疑", "无CP", "校园"], status: "已看完", rating: 5, note: "" },
+    { id: 10, title: "今天也要努力打卡", author: "火茶", category: "无限流", tags: [], status: "已看完", rating: 4, note: "" },
+    { id: 11, title: "诡仙", author: "天在水", category: "玄幻", tags: ["GL", "群像", "仙侠"], status: "已看完", rating: 5, note: "" },
+    { id: 12, title: "鬼医煞", author: "桑鲤", category: "古风", tags: ["GL", "武侠"], status: "已看完", rating: 4, note: "" },
+    { id: 13, title: "她属于我", author: "妲婴", category: "现代", tags: ["GL", "先婚后爱"], status: "已看完", rating: 5, note: "" },
+    { id: 14, title: "全甜暗恋", author: "摇叁", category: "现代", tags: ["GL"], status: "已看完", rating: 5, note: "" },
+    { id: 15, title: "跟着道侣有饭吃[重生]", author: "秦朝雾", category: "玄幻", tags: ["GL"], status: "已看完", rating: 5, note: "情感张力绝了！" },
+    { id: 16, title: "灵祭", author: "桑鲤", category: "玄幻", tags: ["GL", "仙侠", "群像"], status: "已看完", rating: 5, note: "" },
+    { id: 17, title: "春如旧", author: "若花辞树", category: "古风", tags: ["GL"], status: "已看完", rating: 5, note: "" },
+    { id: 18, title: "玉魄", author: "桑鲤", category: "古风", tags: ["GL", "短篇"], status: "已看完", rating: 5, note: "" },
+    { id: 19, title: "她的触手", author: "柒殇祭", category: "现代", tags: ["GL", "克苏鲁"], status: "已看完", rating: 5, note: "" },
+    { id: 20, title: "我在废土合成万物", author: "龙柒", category: "其它", tags: ["废土", "无CP", "幻想未来"], status: "已看完", rating: 4, note: "" },
+    { id: 21, title: "芙蓉娇", author: "桑鲤", category: "古风", tags: ["GL", "武侠"], status: "已看完", rating: 5, note: "鬼医煞姊妹篇" },
+    { id: 22, title: "问棺", author: "七小皇叔", category: "古风", tags: ["GL", "民国"], status: "已看完", rating: 5, note: "" },
+    { id: 23, title: "刺墓", author: "肥宅快乐兽", category: "古风", tags: ["GL", "盗墓"], status: "已看完", rating: 5, note: "好刀——꒦ິ^꒦ິ" },
+    { id: 24, title: "刺墓之归墟", author: "肥宅快乐兽", category: "古风", tags: ["GL", "盗墓"], status: "已看完", rating: 5, note: "这个也刀……꒦ິ^꒦ິ" },
+    { id: 25, title: "弃仙", author: "沐枫轻年", category: "玄幻", tags: ["GL", "修仙", "师徒"], status: "已看完", rating: 5, note: "" },
+    { id: 26, title: "告白初冬时的你", author: "沐枫轻年", category: "现代", tags: ["GL"], status: "已看完", rating: 5, note: "" },
+    { id: 27, title: "桃李不言", author: "一盏夜灯", category: "现代", tags: ["GL", "成长"], status: "已看完", rating: 5, note: "" },
+    { id: 28, title: "谢相", author: "若花辞树", category: "古风", tags: ["GL", "权谋"], status: "已看完", rating: 5, note: "" },
+    { id: 29, title: "桃花曲", author: "若花辞树", category: "古风", tags: ["GL"], status: "已看完", rating: 4, note: "" },
+    { id: 30, title: "我要吃饱", author: "别山去", category: "其它", tags: ["无CP"], status: "在看", rating: 5, note: "" },
+    { id: 31, title: "卿本佳人，奈何做贼？", author: "桑鲤", category: "古风", tags: ["GL", "武侠", "群像"], status: "已看完", rating: 5, note: "" },
+    { id: 32, title: "晚星", author: "桑鲤", category: "现代", tags: ["GL", "青春"], status: "已看完", rating: 5, note: "" },
+    { id: 33, title: "长凤倾颜", author: "桑鲤", category: "古风", tags: ["GL"], status: "已看完", rating: 5, note: "" },
+    { id: 34, title: "裙子海", author: "不肯蓝", category: "现代", tags: ["GL", "第一人称"], status: "已看完", rating: 4, note: "那一星给BE……呜呜" },
+    { id: 35, title: "蚊香牌女主", author: "苍翼之狼", category: "快穿", tags: ["GL"], status: "已看完", rating: 3, note: "" },
+    { id: 36, title: "重生之躲不掉的孽缘", author: "笔墨迹象", category: "古风", tags: ["GL"], status: "已看完", rating: 4, note: "" },
+    { id: 37, title: "当我抛弃主角后", author: "柒殇祭", category: "快穿", tags: ["GL"], status: "在看", rating: 4, note: "第一世界真的绝了……这一星给攻受太分明/快穿" },
+    { id: 38, title: "师姐好像要灭世", author: "无聊到底", category: "玄幻", tags: ["GL"], status: "在看", rating: 5, note: "书和评论区氛围都好好，好温馨！我要住在这本书里！！" },
+    { id: 39, title: "正道天骄陨落后", author: "天在水", category: "玄幻", tags: ["GL", "群像", "仙侠"], status: "追连载", rating: 5, note: "等待开坑……好喜欢前作《诡仙》，好喜欢这个群像！所以非常期待！" }
+];
 
-let currentToken = SUPABASE_KEY;
-let isLoggedIn = false;
-let currentSort = 'asc';
-let currentSubTab = 'sub-books'; // 记录当前在哪个子tab
-let currentDesignType = '封面';
-          // 全局变量记录当前筛选
-    let filterFolder = 'all';
-    let filterCategory = 'all';
-
-async function supabaseFetch(endpoint, options = {}) {
-    const url = `${SUPABASE_URL}/rest/v1/${endpoint}`;
-    const headers = {
-        'apikey': SUPABASE_KEY,
-        'Authorization': `Bearer ${currentToken}`,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=representation',
-        ...options.headers
-    };
-    const response = await fetch(url, { ...options, headers });
-    if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || '请求失败');
-    }
-    const text = await response.text();
-    return text ? JSON.parse(text) : {};
-}
-
-// ===== 图片压缩工具函数 =====
-async function compressImage(file, maxWidth = 800, quality = 0.8) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = (event) => {
-            const img = new Image();
-            img.src = event.target.result;
-            img.onload = () => {
-                const canvas = document.createElement('canvas');
-                let width = img.width;
-                let height = img.height;
-                if (width > maxWidth) {
-                    height = Math.round((height * maxWidth) / width);
-                    width = maxWidth;
-                }
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, width, height);
-                canvas.toBlob((blob) => {
-                    resolve(blob);
-                }, 'image/jpeg', quality);
-            };
-            img.onerror = reject;
-        };
-        reader.onerror = reject;
-    });
-}
+// 全局变量记录当前筛选
+let filterFolder = 'all';
+let filterCategory = 'all';
+let searchKeyword = '';
 
 document.addEventListener('DOMContentLoaded', () => {
-           // ===== Tab 切换逻辑 =====
+
+    // ===== Tab 切换逻辑 =====
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabContents = document.querySelectorAll('.tab-content');
     
-    // 标题与副标题的映射
-        // 标题与副标题/引言映射
     const tabConfig = {
         'tab-me': { title: '关于我', sub: 'PROFILE', quote: '「语言是社会文化的镜子。」' },
         'tab-hobbies': { title: '喜好', sub: 'PREFERENCES', quote: '「收集一些微小的快乐。」' },
-        'tab-showcase': { title: '展示', sub: 'SHOWCASE', quote: '「存放我的小世界。」' }
+        'tab-showcase': { title: '书架', sub: 'SHELF', quote: '「书中自有黄金屋。」' }
     };
 
     tabBtns.forEach(btn => {
@@ -77,11 +62,9 @@ document.addEventListener('DOMContentLoaded', () => {
             tabContents.forEach(c => c.classList.remove('active'));
             btn.classList.add('active');
             
-            // 这里明确定义 targetId
             const targetId = btn.dataset.target;
             document.getElementById(targetId).classList.add('active');
             
-                        // 更新顶部标题、英文和右侧引言
             const config = tabConfig[targetId];
             if(config) {
                 document.getElementById('top-bar-title').textContent = config.title;
@@ -89,122 +72,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('top-bar-quote').textContent = config.quote;
             }
             
-            // 切换 Tab 时自动回到顶部
             window.scrollTo({ top: 0, behavior: 'smooth' });
             
-            if(typeof checkFabVisibility === 'function') checkFabVisibility();
-        });
-    });
-
-    const subTabBtns = document.querySelectorAll('.sub-tab-btn');
-    const subTabContents = document.querySelectorAll('.sub-tab-content');
-    subTabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            subTabBtns.forEach(b => b.classList.remove('active'));
-            subTabContents.forEach(c => c.classList.remove('active'));
-            btn.classList.add('active');
-            document.getElementById(btn.dataset.target).classList.add('active');
-            currentSubTab = btn.dataset.target;
-             // 如果切换到短篇，强制隐藏
-            if (currentSubTab === 'sub-story') {
-                document.getElementById('fab-container').style.display = 'none';
+            if(targetId === 'tab-showcase') {
+                loadBooks();
             }
-            
-            checkFabVisibility();
-            
-            if(currentSubTab === 'sub-books') loadBooks();
-            if(currentSubTab === 'sub-design') loadDesigns();
         });
     });
 
-    // ===== 登录逻辑 =====
-    const adminBtn = document.getElementById('admin-btn');
-    const loginModal = document.getElementById('login-modal');
-
-
-            function updateAuthUI() {
-        adminBtn.style.display = 'block';
-        if (isLoggedIn) {
-            adminBtn.textContent = '退出';
-            adminBtn.classList.add('logged-in');
-        } else {
-            adminBtn.textContent = '登录';
-            adminBtn.classList.remove('logged-in');
-        }
-        
-        checkFabVisibility(); // 重新检查加号显示状态
-        
-        // 刷新当前视图
-        if(currentSubTab === 'sub-books') loadBooks();
-        if(currentSubTab === 'sub-design') loadDesigns();
-    }
-
-    // 替换 checkFabVisibility 函数
-    function checkFabVisibility() {
-        const addBookBtn = document.getElementById('add-book-btn');
-        const addDesignBtn = document.getElementById('add-design-btn');
-        
-        if (isLoggedIn) {
-            addBookBtn.style.display = 'block';
-            addDesignBtn.style.display = 'block';
-        } else {
-            addBookBtn.style.display = 'none';
-            addDesignBtn.style.display = 'none';
-        }
-    }
-
-    adminBtn.addEventListener('click', () => {
-        if (isLoggedIn) {
-            localStorage.removeItem('supabase_token');
-            isLoggedIn = false;
-            currentToken = SUPABASE_KEY;
-            updateAuthUI();
-        } else {
-            loginModal.classList.add('active');
-        }
-    });
-
-    document.getElementById('login-cancel').addEventListener('click', () => loginModal.classList.remove('active'));
-    document.getElementById('login-submit').addEventListener('click', async () => {
-        const email = document.getElementById('login-email').value;
-        const password = document.getElementById('login-password').value;
-        const btn = document.getElementById('login-submit');
-        btn.textContent = '登录中...';
-        try {
-            const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
-                method: 'POST',
-                headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error_description || '密码错误');
-            localStorage.setItem('supabase_token', data.access_token);
-            currentToken = data.access_token;
-            isLoggedIn = true;
-            updateAuthUI();
-            loginModal.classList.remove('active');
-        } catch (error) {
-            alert('登录失败: ' + error.message);
-        } finally {
-            btn.textContent = '登录';
-        }
-    });
-
-    const savedToken = localStorage.getItem('supabase_token');
-    if (savedToken) {
-        currentToken = savedToken;
-        isLoggedIn = true;
-    }
-    updateAuthUI();
-
-  
-
-    // 渲染书架
-    async function loadBooks() {
+    // ===== 渲染书架 =====
+    function loadBooks() {
         const container = document.getElementById('book-list-container');
         
         try {
-            const books = await supabaseFetch(`books?select=*&order=id.asc`);
+            const books = mockBooks;
             
             if (!books || books.length === 0) {
                 container.innerHTML = '<div class="card"><p>书架还是空的。</p></div>';
@@ -220,11 +101,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 return { ...book, folder };
             });
 
-            // 2. 筛选
+            // 2. 筛选与搜索
             const filteredBooks = processedBooks.filter(book => {
                 const matchFolder = filterFolder === 'all' || book.folder === filterFolder;
                 const matchCategory = filterCategory === 'all' || book.category === filterCategory;
-                return matchFolder && matchCategory;
+                
+                // 搜索逻辑：涵盖作品、作者、分类、标签
+                let matchSearch = true;
+                if (searchKeyword.trim() !== '') {
+                    const kw = searchKeyword.toLowerCase().trim();
+                    const titleMatch = book.title.toLowerCase().includes(kw);
+                    const authorMatch = book.author && book.author.toLowerCase().includes(kw);
+                    const categoryMatch = book.category && book.category.toLowerCase().includes(kw);
+                    const tagMatch = book.tags && book.tags.some(tag => tag.toLowerCase().includes(kw));
+                    
+                    matchSearch = titleMatch || authorMatch || categoryMatch || tagMatch;
+                }
+
+                return matchFolder && matchCategory && matchSearch;
             });
 
             if (filteredBooks.length === 0) {
@@ -238,9 +132,8 @@ document.addEventListener('DOMContentLoaded', () => {
             
             folders.forEach(folderName => {
                 const folderBooks = filteredBooks.filter(b => b.folder === folderName);
-                if (folderBooks.length === 0) return; // 如果这个夹子是空的，就不显示标题
+                if (folderBooks.length === 0) return;
 
-                // 判断颜色和图标
                 let icon = '☁️';
                 let colorClass = 'folder-yun';
                 if (folderName === '朱砂册') { icon = '❤️'; colorClass = 'folder-zhu'; }
@@ -256,17 +149,9 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div class="book-list">
                 `;
 
-                                // 渲染这个夹子里的书
                 folderBooks.forEach((book, index) => {
                     const stars = '★'.repeat(book.rating || 0) + '☆'.repeat(5 - (book.rating || 0));
                     
-                    // 操作按钮
-                    const actionBtns = isLoggedIn ? `
-                        <div class="book-actions" onclick="event.stopPropagation();">
-                            <button class="btn-small" onclick="editBook(${book.id})">编辑</button>
-                            <button class="btn-small delete" onclick="openDelete('books', ${book.id})">删除</button>
-                        </div>` : '';
-
                     let tagsHtml = '';
                     if (book.tags && book.tags.length > 0) {
                         tagsHtml = book.tags.map(t => `<span class="mini-tag">${t}</span>`).join('');
@@ -275,13 +160,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     html += `
                         <div class="book-item book-item-clickable" onclick="showBookDetail(${book.id})">
                             <div class="book-main-row">
-                                <!-- 左侧：书名 + 作者竖排 -->
                                 <div class="book-info-left">
                                     <span class="book-title">《${book.title}》</span>
                                     ${book.author ? `<span class="book-author">${book.author}</span>` : ''}
                                 </div>
                                 
-                                <!-- 右侧：分类标签 + 星级评分 -->
                                 <div class="book-info-right">
                                     <div class="book-tags-top">
                                         <span class="tag cat-tag">${book.category || '未分类'}</span>
@@ -289,7 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
                                     </div>
                                     <div class="book-rating-bottom">
                                         <span class="rating">${stars}</span>
-                                        ${actionBtns} <!-- 管理员按钮放这里比较隐蔽 -->
                                     </div>
                                 </div>
                             </div>
@@ -310,442 +192,80 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 绑定筛选事件
-    document.getElementById('filter-folder').addEventListener('change', (e) => {
-        filterFolder = e.target.value;
-        loadBooks();
-    });
-    
-    document.getElementById('filter-category').addEventListener('change', (e) => {
-        filterCategory = e.target.value;
-        loadBooks();
-    });
-
-        // 绑定书架添加按钮
-    document.getElementById('add-book-btn').addEventListener('click', () => {
-        openBookModal();
-    });
-
-    // 绑定设计添加按钮
-    document.getElementById('add-design-btn').addEventListener('click', () => {
-        openDesignModal();
-    });
-
     // ===== 书籍详情弹窗逻辑 =====
     const detailModal = document.getElementById('book-detail-modal');
     let currentBookId = null;
 
-    window.showBookDetail = async (id) => {
-        try {
-            const bookData = await supabaseFetch(`books?id=eq.${id}&select=*`);
-            if (bookData.length === 0) return;
-            const book = bookData[0];
-            currentBookId = book.id;
+    window.showBookDetail = (id) => {
+        const book = mockBooks.find(b => b.id === id);
+        if (!book) return;
+        
+        currentBookId = book.id;
 
-            // 填充数据
-            document.getElementById('detail-title').textContent = `《${book.title}》`;
-            document.getElementById('detail-author').textContent = book.author || '未知';
-            document.getElementById('detail-category').textContent = book.category || '未分类';
-            document.getElementById('detail-status').textContent = book.status || '待看';
-            
-            const stars = '★'.repeat(book.rating || 0) + '☆'.repeat(5 - (book.rating || 0));
-            document.getElementById('detail-rating').textContent = stars;
-            
-            // 处理标签
-            const tagsBox = document.getElementById('detail-tags');
-            if (book.tags && book.tags.length > 0) {
-                tagsBox.innerHTML = book.tags.map(t => `<span class="mini-tag" style="font-size:0.75rem; padding:0.1rem 0.5rem;">${t}</span>`).join('');
-            } else {
-                tagsBox.innerHTML = '<span style="color:var(--color-text-muted); font-size:0.8rem;">无标签</span>';
-            }
-
-            // 处理备注
-            document.getElementById('detail-note').textContent = book.note || '暂无备注...';
-
-            // 判断是否显示管理员操作按钮
-            const adminActions = document.getElementById('admin-actions');
-            if (isLoggedIn) {
-                adminActions.style.display = 'flex';
-            } else {
-                adminActions.style.display = 'none';
-            }
-
-            detailModal.classList.add('active');
-        } catch (e) {
-            alert('获取详情失败: ' + e.message);
+        document.getElementById('detail-title').textContent = `《${book.title}》`;
+        document.getElementById('detail-author').textContent = book.author || '未知';
+        document.getElementById('detail-category').textContent = book.category || '未分类';
+        document.getElementById('detail-status').textContent = book.status || '待看';
+        
+        const stars = '★'.repeat(book.rating || 0) + '☆'.repeat(5 - (book.rating || 0));
+        document.getElementById('detail-rating').textContent = stars;
+        
+        const tagsBox = document.getElementById('detail-tags');
+        if (book.tags && book.tags.length > 0) {
+            tagsBox.innerHTML = book.tags.map(t => `<span class="mini-tag" style="font-size:0.75rem; padding:0.1rem 0.5rem;">${t}</span>`).join('');
+        } else {
+            tagsBox.innerHTML = '<span style="color:var(--color-text-muted); font-size:0.8rem;">无标签</span>';
         }
+
+        document.getElementById('detail-note').textContent = book.note || '暂无备注...';
+
+        detailModal.classList.add('active');
     };
 
     document.getElementById('detail-close').addEventListener('click', () => {
         detailModal.classList.remove('active');
     });
 
-    // 详情弹窗里的 编辑/删除 按钮
-    document.getElementById('detail-edit').addEventListener('click', () => {
-        detailModal.classList.remove('active');
-        editBook(currentBookId);
-    });
+    // ===== 筛选与搜索事件绑定 =====
+    const folderSelect = document.getElementById('filter-folder');
+    const categorySelect = document.getElementById('filter-category');
+    const searchInput = document.getElementById('search-input');
 
-    document.getElementById('detail-delete').addEventListener('click', () => {
-        detailModal.classList.remove('active');
-        openDelete('books', currentBookId);
-    });
+    // 初始化下拉框的默认文字
+    folderSelect.options[0].text = '收藏夹：全部';
+    categorySelect.options[0].text = '分类：全部';
 
-    function bindSortEvent() {
-        const sortSelect = document.getElementById('sort-select');
-        if (sortSelect) {
-            sortSelect.addEventListener('change', (e) => {
-                currentSort = e.target.value;
-                loadBooks();
-            });
+    folderSelect.addEventListener('change', (e) => {
+        filterFolder = e.target.value;
+        // 动态修改下拉框显示的文本
+        e.target.options[0].text = filterFolder === 'all' ? '收藏夹：全部' : '收藏夹：全部'; 
+        // 如果是被选中的选项，按钮上显示的文字由浏览器自动处理（即显示选项文本）。
+        // 我们只需要确保选项本身的文字干净，所以我在 HTML 里去掉了前缀。
+        // 为了保持视觉统一，如果用户选回“全部”，我们仍然显示“收藏夹：全部”。
+        if (e.target.value === 'all') {
+            e.target.options[0].text = '收藏夹：全部';
         }
-    }
-
-        // 2. 设计模块渲染
-    async function loadDesigns() {
-        const container = document.getElementById('design-grid-container');
-        try {
-            // 按类型获取
-            const designs = await supabaseFetch(`designs?type=eq.${currentDesignType}&select=*&order=created_at.desc`);
-            
-            if (!designs || designs.length === 0) {
-                container.innerHTML = `<p style="color: var(--color-text-muted); text-align: center; padding: 2rem 0;">暂无${currentDesignType}作品</p>`;
-                return;
-            }
-            let html = '<div class="design-grid">';
-            designs.forEach(item => {
-                const actionBtns = isLoggedIn ? `
-                    <div class="design-actions">
-                        <button class="btn-small" onclick="editDesign(${item.id})">改</button>
-                        <button class="btn-small delete" onclick="openDelete('designs', ${item.id})">删</button>
-                    </div>` : '';
-                
-
-                html += `
-                    <div class="design-item">
-                        <!-- 直接用默认的 3:4 比例，或者根据类型判断 -->
-                        <div class="design-img-box ${item.type === '头像' ? 'avatar' : ''}">
-                            <img src="${item.image_url}" alt="${item.title}" loading="lazy">
-                        </div>
-                        ${actionBtns}
-                        <div class="design-info">
-                            <span style="width: 100%; text-align: center; margin-top: 0.3rem;">${item.title || '未命名'}</span>
-                        </div>
-                    </div>`;
-            });
-            html += '</div>';
-            container.innerHTML = html;
-        } catch (e) {
-            container.innerHTML = `<p style="color:red;">加载失败: ${e.message}</p>`;
+        loadBooks();
+    });
+    
+    categorySelect.addEventListener('change', (e) => {
+        filterCategory = e.target.value;
+        if (e.target.value === 'all') {
+            e.target.options[0].text = '分类：全部';
         }
-    }
-
-    // 绑定设计二级分类点击
-    document.querySelectorAll('.design-cat-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            document.querySelectorAll('.design-cat-btn').forEach(b => b.classList.remove('active'));
-            e.target.classList.add('active');
-            currentDesignType = e.target.dataset.type;
-            loadDesigns();
-        });
+        loadBooks();
     });
 
-
-
-    // ===== 书架表单逻辑 =====
-    const bookModal = document.getElementById('book-modal');
-    window.openBookModal = () => {
-        document.getElementById('book-modal-title').textContent = '添加书籍';
-        document.getElementById('book-id').value = '';
-        document.getElementById('book-title').value = '';
-        document.getElementById('book-author').value = '';
-        document.getElementById('book-tags').value = '';
-        document.getElementById('book-note').value = '';
-        bookModal.classList.add('active');
-    };
-
-    window.editBook = async (id) => {
-        try {
-            const book = await supabaseFetch(`books?id=eq.${id}&select=*`);
-            if (book.length === 0) return;
-            const b = book[0];
-            document.getElementById('book-modal-title').textContent = '编辑书籍';
-            document.getElementById('book-id').value = b.id;
-            document.getElementById('book-title').value = b.title;
-            document.getElementById('book-author').value = b.author || '';
-            document.getElementById('book-category').value = b.category || '古风';
-            document.getElementById('book-tags').value = b.tags ? b.tags.join(', ') : '';
-            document.getElementById('book-status').value = b.status || '已看完';
-            document.getElementById('book-rating').value = b.rating || 5;
-            document.getElementById('book-note').value = b.note || '';
-            bookModal.classList.add('active');
-        } catch (e) { alert('获取数据失败: ' + e.message); }
-    };
-
-    document.getElementById('book-cancel').addEventListener('click', () => bookModal.classList.remove('active'));
-    document.getElementById('book-save').addEventListener('click', async () => {
-        const id = document.getElementById('book-id').value;
-        const title = document.getElementById('book-title').value.trim();
-        if (!title) return alert('书名不能为空！');
-
-        const tagsStr = document.getElementById('book-tags').value.trim();
-        const tags = tagsStr ? tagsStr.split(/[,，]/).map(t => t.trim()) : [];
-
-        const payload = {
-            title: title,
-            author: document.getElementById('book-author').value.trim(),
-            category: document.getElementById('book-category').value,
-            tags: tags,
-            status: document.getElementById('book-status').value,
-            rating: parseInt(document.getElementById('book-rating').value),
-            note: document.getElementById('book-note').value.trim()
-        };
-
-        try {
-            if (id) {
-                await supabaseFetch(`books?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify(payload) });
-            } else {
-                await supabaseFetch('books', { method: 'POST', body: JSON.stringify(payload) });
-            }
-            bookModal.classList.remove('active');
+    // 搜索框输入防抖
+    let searchTimer;
+    searchInput.addEventListener('input', (e) => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+            searchKeyword = e.target.value;
             loadBooks();
-        } catch (e) { alert('保存失败: ' + e.message); }
-    });
-
-    // ===== 设计表单逻辑 =====
-    const designModal = document.getElementById('design-modal');
-    const designFile = document.getElementById('design-file');
-    const designPreview = document.getElementById('design-preview');
-    const designPreviewImg = document.getElementById('design-preview-img');
-    let selectedFile = null;
-
-    window.openDesignModal = () => {
-        document.getElementById('design-modal-title').textContent = '上传设计';
-        document.getElementById('design-id').value = '';
-        document.getElementById('design-old-img').value = '';
-        document.getElementById('design-title').value = '';
-        document.getElementById('design-note').value = '';
-        selectedFile = null;
-        designPreview.style.display = 'none';
-        designFile.value = '';
-        designModal.classList.add('active');
-    };
-
-    window.editDesign = async (id) => {
-        try {
-            const design = await supabaseFetch(`designs?id=eq.${id}&select=*`);
-            if (design.length === 0) return;
-            const d = design[0];
-            document.getElementById('design-modal-title').textContent = '编辑设计';
-            document.getElementById('design-id').value = d.id;
-            document.getElementById('design-old-img').value = d.image_url;
-            document.getElementById('design-title').value = d.title || '';
-            document.getElementById('design-type').value = d.type || '封面';
-            document.getElementById('design-note').value = d.note || '';
-            
-            selectedFile = null;
-            designFile.value = '';
-            designPreviewImg.src = d.image_url;
-            designPreview.style.display = 'block';
-            
-            designModal.classList.add('active');
-        } catch (e) { alert('获取数据失败: ' + e.message); }
-    };
-
-    // 选择图片预览
-    document.getElementById('design-file-btn').addEventListener('click', () => designFile.click());
-    designFile.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (file) {
-            selectedFile = file;
-            const objUrl = URL.createObjectURL(file);
-            designPreviewImg.src = objUrl;
-            designPreview.style.display = 'block';
-        }
-    });
-
-    document.getElementById('design-cancel').addEventListener('click', () => designModal.classList.remove('active'));
-    
-    // 保存设计 (包含图片上传)
-    document.getElementById('design-save').addEventListener('click', async () => {
-        const id = document.getElementById('design-id').value;
-        const oldImg = document.getElementById('design-old-img').value;
-        const title = document.getElementById('design-title').value.trim();
-        
-        // ===== 这里增加了获取 尺寸(ratio) 的代码 =====
-        const type = document.getElementById('design-type').value;
-        
-        const note = document.getElementById('design-note').value.trim();
-        const btn = document.getElementById('design-save');
-
-        if (!id && !selectedFile) {
-            return alert('请选择要上传的图片！');
-        }
-
-        btn.textContent = '处理中...';
-        btn.disabled = true;
-
-        try {
-            let imageUrl = oldImg;
-
-            // 如果选了新图片，先压缩再上传
-            if (selectedFile) {
-                // 1. 压缩图片 (宽度800，质量0.8)
-                const compressedBlob = await compressImage(selectedFile, 800, 0.8);
-                
-                // 2. 生成唯一文件名
-                const fileExt = 'jpg'; 
-                const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
-                const filePath = `${fileName}`;
-
-                // 3. 上传到 Supabase Storage
-                const uploadRes = await fetch(`${SUPABASE_URL}/storage/v1/object/designs/${filePath}`, {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${currentToken}`,
-                        'Content-Type': 'image/jpeg'
-                    },
-                    body: compressedBlob
-                });
-
-                if (!uploadRes.ok) throw new Error('图片上传失败');
-                
-                // 4. 获取公开访问 URL
-                imageUrl = `${SUPABASE_URL}/storage/v1/object/public/designs/${filePath}`;
-            }
-
-            // 5. 保存数据到 designs 表
-            // ===== 这里把 ratio 加到了 payload 里面 =====
-            const payload = { 
-                title: title, 
-                type: type, 
-                note: note, 
-                image_url: imageUrl 
-            };
-            
-            if (id) {
-                // 如果有 id，说明是编辑，用 PATCH
-                await supabaseFetch(`designs?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify(payload) });
-            } else {
-                // 如果没有 id，说明是新增，用 POST
-                await supabaseFetch('designs', { method: 'POST', body: JSON.stringify(payload) });
-            }
-
-            designModal.classList.remove('active');
-            loadDesigns(); // 刷新展示
-
-        } catch (e) {
-            alert('保存失败: ' + e.message);
-        } finally {
-            btn.textContent = '保存';
-            btn.disabled = false;
-        }
-    });
-
-    // ===== 删除逻辑 (共用) =====
-    const deleteModal = document.getElementById('delete-modal');
-    
-    window.openDelete = (type, id) => {
-        document.getElementById('delete-id').value = id;
-        document.getElementById('delete-type').value = type;
-        deleteModal.classList.add('active');
-    };
-
-    document.getElementById('delete-cancel').addEventListener('click', () => deleteModal.classList.remove('active'));
-    document.getElementById('delete-confirm').addEventListener('click', async () => {
-        const type = document.getElementById('delete-type').value;
-        const id = document.getElementById('delete-id').value;
-        try {
-            // 如果是删除设计，最好把云端的图片也删了（这里为了简单直接删记录，图片会留下）
-            // 完整版应该先获取 image_url，去 Storage 删文件，再删表记录
-            await supabaseFetch(`${type}?id=eq.${id}`, { method: 'DELETE' });
-            deleteModal.classList.remove('active');
-            
-            if (type === 'books') loadBooks();
-            if (type === 'designs') loadDesigns();
-        } catch (e) { alert('删除失败: ' + e.message); }
+        }, 300); // 300ms 延迟，避免频繁触发渲染
     });
 
     // 启动加载
     loadBooks();
 });
-
-            // ===== 短篇视图切换与智能滚动控制 =====
-    const coverView = document.getElementById('story-cover-view');
-    const readView = document.getElementById('story-read-view');
-    const enterBtn = document.getElementById('enter-story-btn');
-    const backBtn = document.getElementById('back-to-cover');
-    const smartScrollBtn = document.getElementById('smart-scroll-btn');
-    
-    const subTabsContainer = document.querySelector('#tab-showcase .sub-tabs');
-    const scrollContainer = document.querySelector('.app-container');
-
-    if (enterBtn) {
-        let lastScrollTop = 0; // 记录上一次滚动的位置
-        let hideTimeout; // 用于防抖隐藏
-
-        // 进入正文
-        enterBtn.addEventListener('click', () => {
-            coverView.style.display = 'none';
-            readView.style.display = 'block';
-            subTabsContainer.style.display = 'none'; 
-            scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
-            smartScrollBtn.style.opacity = '0'; // 刚进正文时隐藏
-        });
-
-        // 返回简介
-        backBtn.addEventListener('click', () => {
-            readView.style.display = 'none';
-            coverView.style.display = 'flex';
-            subTabsContainer.style.display = 'flex'; 
-            scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // 点击智能按钮
-        smartScrollBtn.addEventListener('click', () => {
-            if (smartScrollBtn.textContent === '↑') {
-                scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                scrollContainer.scrollTo({ top: scrollContainer.scrollHeight, behavior: 'smooth' });
-            }
-        });
-
-        // 监听滚动，实现智能显示和箭头方向
-        scrollContainer.addEventListener('scroll', () => {
-            // 如果不在正文阅读页，就不处理
-            if (readView.style.display === 'none') return;
-
-            const currentScrollTop = scrollContainer.scrollTop;
-            const scrollHeight = scrollContainer.scrollHeight;
-            const clientHeight = scrollContainer.clientHeight;
-
-            // 如果很接近顶部（小于50px），或者很接近底部，直接显示
-            if (currentScrollTop <= 50) {
-                // 在最顶部时，不需要任何操作，隐藏按钮
-                smartScrollBtn.style.opacity = '0';
-                lastScrollTop = currentScrollTop;
-                return;
-            }
-
-            // 判断滚动方向
-            if (currentScrollTop > lastScrollTop) {
-                // 往下滑 -> 显示向下箭头 ↓
-                smartScrollBtn.textContent = '↓';
-                smartScrollBtn.style.opacity = '1';
-            } else {
-                // 往上滑 -> 显示向上箭头 ↑
-                smartScrollBtn.textContent = '↑';
-                smartScrollBtn.style.opacity = '1';
-            }
-
-            // 处理滚动停止后的自动隐藏（停留 1.5 秒后变半透明）
-            clearTimeout(hideTimeout);
-            hideTimeout = setTimeout(() => {
-                if (currentScrollTop > 50) {
-                    smartScrollBtn.style.opacity = '0.3';
-                }
-            }, 1500);
-
-            lastScrollTop = currentScrollTop;
-        });
-    }
