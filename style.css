@@ -117,6 +117,7 @@ body {
     z-index: 100;
 }
 
+/* 底部 Tab 按钮 */
 .tab-btn {
     background: none;
     border: none;
@@ -124,14 +125,22 @@ body {
     font-size: 1rem;
     padding: 0.5rem 1.5rem;
     border-radius: 20px;
-    transition: 0.2s;
+    /* 增加过渡动画：背景色、文字颜色、缩放 */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.1s ease;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent; /* 去除手机点击时的默认蓝色高亮块 */
 }
 
 .tab-btn.active {
     color: var(--color-wood-light);
     background: rgba(90, 110, 84, 0.15);
     font-weight: 600;
+}
+
+/* 手机端按下时的反馈 */
+.tab-btn:active {
+    transform: scale(0.92); /* 按下去稍微变小一点点 */
+    background: rgba(90, 110, 84, 0.25);
 }
 
 /* ===== 书架工具栏 ===== */
@@ -184,12 +193,21 @@ body {
 }
 
 /* ===== 书架卡片排版 ===== */
+/* 书架列表项 */
 .book-item-clickable {
     padding: 0.8rem 0.6rem;
     border-bottom: 1px solid var(--color-border);
     cursor: pointer;
-    transition: background 0.2s;
+    /* 增加背景色和缩放的过渡 */
+    transition: background-color 0.2s ease, transform 0.15s ease;
     border-radius: 8px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 手机点按的反馈：变灰、稍微缩放 */
+.book-item-clickable:active {
+    background: rgba(255, 255, 255, 0.08); /* 点下去背景变亮 */
+    transform: scale(0.98); /* 轻轻压扁一点点，显得很 Q 弹 */
 }
 .book-item-clickable:last-child {
     border-bottom: none;
@@ -402,20 +420,39 @@ body {
     border: 1px solid rgba(90, 110, 84, 0.3);
 }
 
-/* 弹窗样式 */
+/* ===== 模态框背景 ===== */
 .modal {
-    display: none;
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(0px); /* 初始状态不模糊 */
+    -webkit-backdrop-filter: blur(0px);
     z-index: 1000;
+    
+    /* 使用 flex 居中 */
+    display: flex;
     justify-content: center;
     align-items: center;
+
+    /* 隐藏逻辑：不可见且不响应点击 */
+    opacity: 0;
+    visibility: hidden; 
+    pointer-events: none;
+    
+    /* 背景模糊和透明度的平滑过渡 */
+    transition: opacity 0.3s ease, backdrop-filter 0.3s ease, visibility 0.3s ease;
 }
+
+/* 当加上 .active 类时的状态（显示） */
 .modal.active {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    backdrop-filter: blur(4px); /* 背景平滑变模糊 */
+    -webkit-backdrop-filter: blur(4px);
 }
+
+/* ===== 模态框内容卡片 ===== */
 .modal-content {
     background: var(--color-card);
     padding: 1.5rem;
@@ -423,6 +460,18 @@ body {
     width: 90%;
     max-width: 400px;
     border: 1px solid var(--color-border);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    
+    /* 初始状态：往下沉一点点，并缩小一点点 */
+    transform: translateY(20px) scale(0.95);
+    
+    /* 弹出的弹簧效果 */
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+
+/* 当父级有 .active 时，卡片回到正常位置和大小 */
+.modal.active .modal-content {
+    transform: translateY(0) scale(1);
 }
 .modal-content h3 {
     margin-bottom: 1rem;
@@ -441,6 +490,11 @@ body {
     border: none;
     cursor: pointer;
     font-size: 0.9rem;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.modal-actions button:active {
+    transform: scale(0.95);
 }
 
 .detail-row {
