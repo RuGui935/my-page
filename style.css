@@ -206,6 +206,7 @@ body {
     height: 100%; 
 }
 
+/* ===== 左侧：书名 + 作者 ===== */
 .book-info-left {
     display: flex;
     flex-direction: column;
@@ -213,8 +214,10 @@ body {
     flex: 1; 
     min-width: 0; 
 }
+
+/* 书名稍微放大一点点，或者在视觉上更饱满 */
 .book-info-left .book-title {
-    font-size: 0.9rem; 
+    font-size: 0.95rem; /* 调回了稍微大一点的字号，看着更舒服 */
     color: var(--color-text);
     font-weight: 500;
     white-space: nowrap;
@@ -222,13 +225,20 @@ body {
     text-overflow: ellipsis;
     display: block;
     width: 100%;
+    letter-spacing: 0.5px;
 }
+
+/* 关键：作者名字缩进，对齐书名号内部第一个字 */
 .book-info-left .book-author {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: var(--color-text-muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    
+    /* 让作者名向右缩进，刚好避过书名号《的宽度 */
+    padding-left: 1.1em; 
+    /* 如果依然觉得差一点点，可以微调为 1.2em */
 }
 
 .book-info-right {
